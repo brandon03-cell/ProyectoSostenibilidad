@@ -244,46 +244,61 @@ gsap.from(".team-list > div", {
 });
 
 // ────────────────────────────────────────────────────────────────
-// 11. Navigation · hide-on-scroll-down + active link highlight
+// 11. Navigation · always-visible + active link highlight by scroll position
 // ────────────────────────────────────────────────────────────────
 (() => {
   const nav      = document.getElementById('main-nav');
   const navInner = nav.querySelector('.nav-inner');
   const navLinks = nav.querySelectorAll('.nav-link');
-  let lastY = 0;
-  let ticking = false;
 
+  const sections = [];
+  navLinks.forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) sections.push({ id, a, el });
+  });
+
+  let activeId = null;
+  const activateLink = (id) => {
+    if (id === activeId) return;
+    activeId = id;
+    navLinks.forEach(a => a.classList.remove('active'));
+    const found = sections.find(s => s.id === id);
+    if (found) found.a.classList.add('active');
+  };
+
+  // Pick the section whose top is closest above a fixed offset line
+  // (just below the floating nav). The last section whose top has crossed
+  // that line is the current one.
+  const ANCHOR_OFFSET = 120;
+  const updateActive = () => {
+    let current = null;
+    for (const s of sections) {
+      const top = s.el.getBoundingClientRect().top;
+      if (top - ANCHOR_OFFSET <= 0) current = s.id;
+      else break;
+    }
+    if (current) activateLink(current);
+    else {
+      activeId = null;
+      navLinks.forEach(a => a.classList.remove('active'));
+    }
+  };
+
+  let ticking = false;
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      const y = window.scrollY;
-      nav.classList.toggle('nav-hidden', y > lastY && y > 90);
-      navInner.classList.toggle('scrolled', y > 20);
-      lastY = y;
+      navInner.classList.toggle('scrolled', window.scrollY > 20);
+      updateActive();
       ticking = false;
     });
   }, { passive: true });
 
-  const sectionMap = {};
-  navLinks.forEach(a => {
-    const id = a.getAttribute('href').slice(1);
-    const el = document.getElementById(id);
-    if (el) sectionMap[id] = { a, el };
-  });
-
-  const activateLink = (id) => {
-    navLinks.forEach(a => a.classList.remove('active'));
-    if (sectionMap[id]) sectionMap[id].a.classList.add('active');
-  };
-
-  const activeObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) activateLink(entry.target.id);
-    });
-  }, { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' });
-
-  Object.values(sectionMap).forEach(({ el }) => activeObserver.observe(el));
+  // Initial state
+  navInner.classList.toggle('scrolled', window.scrollY > 20);
+  updateActive();
 })();
 
 // ────────────────────────────────────────────────────────────────
