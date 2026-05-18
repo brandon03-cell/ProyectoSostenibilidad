@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IKEA — People &amp; Planet Positive 2030</title>
+
+<!-- Tailwind via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Styles -->
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="grain">
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" aria-hidden="true">
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+</div>
+
+<!-- Ambient cursor glow -->
+<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FLOATING NAVIGATION BAR
+     ═══════════════════════════════════════════════════════════════ -->
+<nav id="main-nav" class="fixed-nav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="nav-live-dot"></span>
+      <span class="nav-brand-text">IKEA · P&amp;P+</span>
+    </div>
+    <div class="nav-links">
+      <a href="#asg"       class="nav-link magnetic">ASG</a>
+      <a href="#ecodesign" class="nav-link magnetic">Ecodiseño</a>
+      <a href="#kpis"      class="nav-link magnetic">KPIs</a>
+      <a href="#dana"      class="nav-link magnetic">DANA</a>
+      <a href="#roadmap"   class="nav-link magnetic">Roadmap</a>
+    </div>
+    <div class="nav-badge" aria-hidden="true">2030</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen overflow-hidden px-6 md:px-12 lg:px-16">
+  <!-- ambient orbs -->
+  <div class="orb orb-emerald" style="width: 720px; height: 720px; top: -180px; left: -200px;"></div>
+  <div class="orb orb-cyan"    style="width: 520px; height: 520px; top: 40%; right: -150px;"></div>
+  <div class="orb orb-violet"  style="width: 600px; height: 600px; bottom: -180px; left: 30%;"></div>
+
+  <!-- grid container -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+    <!-- top bar -->
+    <header class="pt-8 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] pulse-dot"></span>
+        <span class="text-[0.7rem] uppercase tracking-[0.32em] font-medium text-[var(--text-2)]">
+          People &amp; Planet Positive
+        </span>
+      </div>
+      <div class="text-[0.7rem] uppercase tracking-[0.32em] font-medium text-[var(--text-3)] hidden sm:block">
+        2030 — Estrategia · Análisis
+      </div>
+    </header>
+
+    <!-- center title -->
+    <div class="flex-1 flex items-center max-w-7xl w-full mx-auto py-20">
+      <div class="w-full">
+        <div class="eyebrow mb-8 hero-el">IKEA · Caso de estudio</div>
+
+        <h1 class="h-display text-[3.5rem] sm:text-7xl md:text-8xl lg:text-9xl mb-10">
+          <span class="block hero-word">People &amp;</span>
+          <span class="block hero-word gradient-text">Planet Positive</span>
+          <span class="block hero-word text-[var(--text-3)]">2030.</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-[var(--text-2)] max-w-2xl leading-relaxed font-light hero-el ml-auto md:ml-[40%] lg:ml-[45%]">
+          Análisis de sostenibilidad y visión estratégica de uno de los mayores
+          retailers globales — examinado a través de los criterios ASG y su
+          contribución a los Objetivos de Desarrollo Sostenible.
+        </p>
+      </div>
+    </div>
+
+    <!-- bottom: team + scroll cue -->
+    <div class="pb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-8 hero-el">
+      <div>
+        <div class="eyebrow-muted mb-4">Equipo</div>
+        <div class="flex flex-col sm:flex-row gap-2 sm:gap-8">
+          <div class="text-lg md:text-xl font-light tracking-tight">Alba Ruiz</div>
+          <div class="text-lg md:text-xl font-light tracking-tight">Melissa Guerrero</div>
+          <div class="text-lg md:text-xl font-light tracking-tight">Brandon David</div>
+        </div>
+      </div>
+      <a href="#asg" class="magnetic flex items-center gap-4 text-[0.7rem] uppercase tracking-[0.28em] text-[var(--text-2)] hover:text-[var(--text-1)] transition group">
+        <span>Explorar</span>
+        <span class="w-11 h-11 rounded-full border border-[var(--border-2)] flex items-center justify-center group-hover:bg-[var(--surface)] group-hover:border-[var(--accent)] transition bob">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     DESAFÍO 1 · ASG VISION
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="asg" class="relative px-6 md:px-12 lg:px-16 py-32 md:py-44 overflow-hidden">
+  <div class="orb orb-emerald" style="width: 500px; height: 500px; top: 10%; right: -200px; opacity: 0.06;"></div>
+
+  <div class="relative max-w-7xl mx-auto">
+    <!-- header -->
+    <div class="reveal grid md:grid-cols-12 gap-8 mb-20">
+      <div class="md:col-span-4">
+        <div class="eyebrow mb-4">Desafío 01 · Visión estratégica</div>
+      </div>
+      <div class="md:col-span-8">
+        <h2 class="h-section text-4xl md:text-6xl">
+          Tres letras,<br/>
+          <span class="gradient-text">un marco</span> para medir<br/>
+          lo que importa.
+        </h2>
+        <p class="text-lg text-[var(--text-2)] mt-8 max-w-2xl leading-relaxed font-light">
+          La estrategia de IKEA articula su compromiso de sostenibilidad
+          alrededor de los criterios ASG — el lenguaje común con el que se
+          mide hoy el impacto real de una empresa global.
+        </p>
+      </div>
+    </div>
+
+    <!-- ASG cards -->
+    <div class="grid md:grid-cols-3 gap-5 lg:gap-7 reveal-stagger">
+
+      <!-- A · Ambiental -->
+      <article class="glass tilt p-8 md:p-10 group">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="relative mb-10">
+            <span class="asg-letter tilt-layer-1">A</span>
+            <span class="chip tilt-layer-2 absolute top-0 right-0">Ambiental</span>
+          </div>
+          <h3 class="h-card text-2xl md:text-3xl mb-6 tilt-layer-1">
+            Reducir, regenerar,<br/>reimaginar.
+          </h3>
+          <ul class="space-y-3 text-sm text-[var(--text-2)] font-light">
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>100% energía renovable en operaciones para 2030</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Materiales plenamente renovables o reciclados</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>−15% emisiones absolutas vs. línea base 2016</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Cero residuos operativos a vertedero</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- S · Social -->
+      <article class="glass tilt p-8 md:p-10 group">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="relative mb-10">
+            <span class="asg-letter tilt-layer-1">S</span>
+            <span class="chip tilt-layer-2 absolute top-0 right-0">Social</span>
+          </div>
+          <h3 class="h-card text-2xl md:text-3xl mb-6 tilt-layer-1">
+            Personas en el<br/>centro de la cadena.
+          </h3>
+          <ul class="space-y-3 text-sm text-[var(--text-2)] font-light">
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Salario digno para co-workers y proveedores</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Paridad de género en posiciones de liderazgo</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>IWAY: estándar global de derechos humanos</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Programas para refugiados y emprendimiento</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- G · Gobernanza -->
+      <article class="glass tilt p-8 md:p-10 group">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="relative mb-10">
+            <span class="asg-letter tilt-layer-1">G</span>
+            <span class="chip tilt-layer-2 absolute top-0 right-0">Gobernanza</span>
+          </div>
+          <h3 class="h-card text-2xl md:text-3xl mb-6 tilt-layer-1">
+            Transparencia como<br/>infraestructura.
+          </h3>
+          <ul class="space-y-3 text-sm text-[var(--text-2)] font-light">
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Sustainability Report anual (GRI · SASB)</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Comité de sostenibilidad a nivel grupo</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Código de conducta vinculante y auditable</span></li>
+            <li class="flex items-baseline gap-3"><span class="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0 mt-2"></span><span>Cadena de madera FSC trazada de origen a tienda</span></li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     DESAFÍO 2 · ECODISEÑO · PRODUCTOS
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="ecodesign" class="relative px-6 md:px-12 lg:px-16 py-32 md:py-44 overflow-hidden">
+  <div class="relative max-w-7xl mx-auto">
+    <!-- header -->
+    <div class="reveal grid md:grid-cols-12 gap-8 mb-20">
+      <div class="md:col-span-4">
+        <div class="eyebrow mb-4">Desafío 02 · Innovación &amp; ecodiseño</div>
+      </div>
+      <div class="md:col-span-8">
+        <h2 class="h-section text-4xl md:text-6xl">
+          Productos que <span class="gradient-text">piensan en su propio final</span>.
+        </h2>
+        <p class="text-lg text-[var(--text-2)] mt-8 max-w-2xl leading-relaxed font-light">
+          Tres iconos del catálogo IKEA donde el ecodiseño deja de ser
+          discurso y se vuelve geometría: desmontables, reparables, regenerables.
+        </p>
+      </div>
+    </div>
+
+    <!-- products grid -->
+    <div class="grid md:grid-cols-3 gap-5 lg:gap-7 reveal-stagger">
+
+      <!-- PAX -->
+      <article class="glass tilt overflow-hidden flex flex-col">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="p-6 tilt-layer-2">
+            <div class="zoom-wrap" data-zoom>
+              <img src="multimedia/Imagen5.png" alt="Armario PAX IKEA" style="aspect-ratio: 4/5; width: 100%; object-fit: cover; display: block;" />
+            </div>
+          </div>
+          <div class="px-8 pb-8 md:px-10 md:pb-10 flex-1 flex flex-col tilt-layer-1">
+            <div class="flex items-center justify-between mb-6">
+              <span class="mono text-xs text-[var(--text-3)]">01 / 03</span>
+              <span class="chip">Modular</span>
+            </div>
+            <div class="flex items-baseline gap-3 mb-2 flex-wrap">
+              <h3 class="h-card text-3xl md:text-4xl">PAX</h3>
+              <span class="text-xs uppercase tracking-[0.25em] text-[var(--text-3)]">Armario</span>
+            </div>
+            <div class="text-[var(--accent)] text-sm font-medium mb-5">Estructura plegable &amp; modular</div>
+            <p class="text-sm text-[var(--text-2)] leading-relaxed font-light flex-1">
+              Sistema desmontable que viaja en plano y se ensambla sin
+              herramientas pesadas — menos emisiones logísticas y un armario
+              que se reconfigura sin reemplazarse.
+            </p>
+            <div class="mt-7 pt-5 border-t border-[var(--border)] flex items-center justify-between">
+              <span class="eyebrow-muted">Indicador</span>
+              <span class="text-sm">100% desmontable</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- BILLY -->
+      <article class="glass tilt overflow-hidden flex flex-col">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="p-6 tilt-layer-2">
+            <div class="zoom-wrap" data-zoom>
+              <img src="multimedia/Imagen6.png" alt="Estantería BILLY IKEA" style="aspect-ratio: 4/5; width: 100%; object-fit: cover; display: block;" />
+            </div>
+          </div>
+          <div class="px-8 pb-8 md:px-10 md:pb-10 flex-1 flex flex-col tilt-layer-1">
+            <div class="flex items-center justify-between mb-6">
+              <span class="mono text-xs text-[var(--text-3)]">02 / 03</span>
+              <span class="chip">Reparable</span>
+            </div>
+            <div class="flex items-baseline gap-3 mb-2 flex-wrap">
+              <h3 class="h-card text-3xl md:text-4xl">BILLY</h3>
+              <span class="text-xs uppercase tracking-[0.25em] text-[var(--text-3)]">Estantería</span>
+            </div>
+            <div class="text-[var(--accent)] text-sm font-medium mb-5">Sin clavos metálicos</div>
+            <p class="text-sm text-[var(--text-2)] leading-relaxed font-light flex-1">
+              Rediseñada para eliminar fijaciones metálicas — facilita la
+              reparación, prolonga la vida útil y permite reciclar la madera
+              sin separar metales contaminantes.
+            </p>
+            <div class="mt-7 pt-5 border-t border-[var(--border)] flex items-center justify-between">
+              <span class="eyebrow-muted">Indicador</span>
+              <span class="text-sm">Reparable en casa</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- LADDA -->
+      <article class="glass tilt overflow-hidden flex flex-col">
+        <div class="tilt-inner flex flex-col h-full">
+          <div class="p-6 tilt-layer-2">
+            <div class="zoom-wrap" data-zoom>
+              <img src="multimedia/Imagen7.png" alt="Pilas LADDA IKEA recargables" style="aspect-ratio: 4/5; width: 100%; object-fit: cover; display: block;" />
+            </div>
+          </div>
+          <div class="px-8 pb-8 md:px-10 md:pb-10 flex-1 flex flex-col tilt-layer-1">
+            <div class="flex items-center justify-between mb-6">
+              <span class="mono text-xs text-[var(--text-3)]">03 / 03</span>
+              <span class="chip">Recargable</span>
+            </div>
+            <div class="flex items-baseline gap-3 mb-2 flex-wrap">
+              <h3 class="h-card text-3xl md:text-4xl">LADDA</h3>
+              <span class="text-xs uppercase tracking-[0.25em] text-[var(--text-3)]">Pila</span>
+            </div>
+            <div class="text-[var(--accent)] text-sm font-medium mb-5">Adiós a las alcalinas</div>
+            <p class="text-sm text-[var(--text-2)] leading-relaxed font-light flex-1">
+              IKEA dejó de vender pilas alcalinas no recargables. LADDA
+              sustituye toneladas de residuos químicos por un ciclo de uso
+              de cientos de cargas.
+            </p>
+            <div class="mt-7 pt-5 border-t border-[var(--border)] flex items-center justify-between">
+              <span class="eyebrow-muted">Indicador</span>
+              <span class="text-sm">+500 ciclos de carga</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     DESAFÍO 3 · KPI DASHBOARD
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="kpis" class="relative px-6 md:px-12 lg:px-16 py-32 md:py-44 overflow-hidden">
+  <div class="orb orb-emerald" style="width: 600px; height: 600px; top: 20%; left: -200px; opacity: 0.07;"></div>
+
+  <!-- SVG gradient definitions (used by KPI rings) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="emeraldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"   stop-color="var(--accent)"/>
+        <stop offset="100%" stop-color="var(--accent-2)"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="relative max-w-7xl mx-auto">
+    <!-- header -->
+    <div class="reveal grid md:grid-cols-12 gap-8 mb-20">
+      <div class="md:col-span-4">
+        <div class="eyebrow mb-4">Desafío 03 · Impacto medible</div>
+      </div>
+      <div class="md:col-span-8">
+        <h2 class="h-section text-4xl md:text-6xl">
+          KPIs que <span class="gradient-text">convierten ambición</span><br/>en evidencia.
+        </h2>
+        <p class="text-lg text-[var(--text-2)] mt-8 max-w-2xl leading-relaxed font-light">
+          Indicadores clave que sintetizan el avance real hacia las metas
+          People &amp; Planet Positive 2030.
+        </p>
+      </div>
+    </div>
+
+    <!-- KPI grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-stagger mb-12">
+
+      <!-- KPI 1: 94.9% renewable energy -->
+      <div class="glass p-8 flex flex-col items-center text-center">
+        <div class="relative w-44 h-44 mb-7">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <circle class="kpi-ring-track" cx="100" cy="100" r="78" fill="none" stroke-width="3"/>
+            <circle class="kpi-ring-fill kpi-ring-anim" cx="100" cy="100" r="78" fill="none" stroke-width="3"
+                    stroke-dasharray="490" stroke-dashoffset="490"
+                    data-target="94.9" data-circumference="490"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="num-display text-4xl md:text-5xl">
+              <span class="counter" data-target="94.9" data-decimals="1">0,0</span><span class="text-xl text-[var(--text-2)] ml-1">%</span>
+            </span>
+          </div>
+        </div>
+        <h3 class="h-card text-xl mb-2">Energía renovable</h3>
+        <p class="text-xs text-[var(--text-2)] font-light leading-relaxed">
+          Del consumo eléctrico total en operaciones IKEA — tiendas, oficinas y centros logísticos.
+        </p>
+      </div>
+
+      <!-- KPI 2: 62% zero-emission last mile -->
+      <div class="glass p-8 flex flex-col items-center text-center">
+        <div class="relative w-44 h-44 mb-7">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <circle class="kpi-ring-track" cx="100" cy="100" r="78" fill="none" stroke-width="3"/>
+            <circle class="kpi-ring-fill kpi-ring-anim" cx="100" cy="100" r="78" fill="none" stroke-width="3"
+                    stroke-dasharray="490" stroke-dashoffset="490"
+                    data-target="62" data-circumference="490"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="num-display text-4xl md:text-5xl">
+              <span class="counter" data-target="62" data-decimals="0">0</span><span class="text-xl text-[var(--text-2)] ml-1">%</span>
+            </span>
+          </div>
+        </div>
+        <h3 class="h-card text-xl mb-2">Última milla cero emisiones</h3>
+        <p class="text-xs text-[var(--text-2)] font-light leading-relaxed">
+          Entregas a domicilio realizadas con vehículos eléctricos o medios cero emisiones.
+        </p>
+      </div>
+
+      <!-- KPI 3: >70% sustainable materials -->
+      <div class="glass p-8 flex flex-col items-center text-center">
+        <div class="relative w-44 h-44 mb-7">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <circle class="kpi-ring-track" cx="100" cy="100" r="78" fill="none" stroke-width="3"/>
+            <circle class="kpi-ring-fill kpi-ring-anim" cx="100" cy="100" r="78" fill="none" stroke-width="3"
+                    stroke-dasharray="490" stroke-dashoffset="490"
+                    data-target="70" data-circumference="490"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="num-display text-4xl md:text-5xl">
+              <span class="text-[var(--accent)] text-2xl mr-1">&gt;</span><span class="counter" data-target="70" data-decimals="0">0</span><span class="text-xl text-[var(--text-2)] ml-1">%</span>
+            </span>
+          </div>
+        </div>
+        <h3 class="h-card text-xl mb-2">Materiales sostenibles</h3>
+        <p class="text-xs text-[var(--text-2)] font-light leading-relaxed">
+          Del surtido fabricado con materiales reciclados o de origen renovable certificado.
+        </p>
+      </div>
+
+      <!-- KPI 4: >116.000 kg food waste avoided -->
+      <div class="glass p-8 flex flex-col items-center text-center">
+        <div class="relative w-44 h-44 mb-7">
+          <svg viewBox="0 0 200 200" class="w-full h-full">
+            <circle class="kpi-ring-track" cx="100" cy="100" r="78" fill="none" stroke-width="3"/>
+            <circle class="kpi-ring-fill kpi-ring-anim" cx="100" cy="100" r="78" fill="none" stroke-width="3"
+                    stroke-dasharray="490" stroke-dashoffset="490"
+                    data-target="100" data-circumference="490"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="num-display text-2xl md:text-3xl">
+              <span class="text-[var(--accent)] text-lg mr-1">&gt;</span><span class="counter" data-target="116000" data-decimals="0">0</span><span class="text-sm text-[var(--text-2)] ml-1">kg</span>
+            </span>
+          </div>
+        </div>
+        <h3 class="h-card text-xl mb-2">Comida no desperdiciada</h3>
+        <p class="text-xs text-[var(--text-2)] font-light leading-relaxed">
+          Kilos de alimentos evitados como residuo en restaurantes y bistros IKEA.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Investment block: €24M + 25.16 MW -->
+    <div class="reveal glass-strong p-8 md:p-14 mt-8 relative overflow-hidden">
+      <div class="orb orb-emerald" style="width: 380px; height: 380px; bottom: -180px; right: -100px; opacity: 0.08;"></div>
+
+      <div class="relative grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-3">
+          <div class="eyebrow mb-3">Inversión 2024</div>
+          <div class="text-sm text-[var(--text-2)] font-light leading-relaxed">
+            Capital movilizado hacia la transición energética del parque IKEA.
+          </div>
+        </div>
+
+        <div class="md:col-span-4 md:border-l md:border-[var(--border)] md:pl-12">
+          <div class="flex items-baseline flex-wrap">
+            <span class="num-display text-2xl md:text-3xl text-[var(--accent)] mr-2">€</span>
+            <span class="num-display text-6xl md:text-7xl lg:text-8xl gradient-text-muted">
+              <span class="counter" data-target="24" data-decimals="0">0</span>
+            </span>
+            <span class="num-display text-3xl md:text-4xl text-[var(--text-3)] ml-2 self-end">M</span>
+          </div>
+          <div class="mt-3 text-sm text-[var(--text-2)] font-light">Eficiencia energética</div>
+        </div>
+
+        <div class="md:col-span-5 md:border-l md:border-[var(--border)] md:pl-12">
+          <div class="flex items-baseline flex-wrap">
+            <span class="num-display text-6xl md:text-7xl lg:text-8xl gradient-text-muted">
+              <span class="counter" data-target="25.16" data-decimals="2">0,00</span>
+            </span>
+            <span class="num-display text-3xl md:text-4xl text-[var(--text-3)] ml-2 self-end">MW</span>
+          </div>
+          <div class="mt-3 text-sm text-[var(--text-2)] font-light">Potencia fotovoltaica instalada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     DESAFÍO 4 · DANA VALENCIA
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="dana" class="relative px-6 md:px-12 lg:px-16 py-32 md:py-44 overflow-hidden">
+  <div class="orb" style="width: 480px; height: 480px; top: 10%; right: -150px; background: var(--danger); opacity: 0.05;"></div>
+  <div class="orb orb-emerald" style="width: 500px; height: 500px; bottom: -100px; left: -100px; opacity: 0.07;"></div>
+
+  <div class="relative max-w-7xl mx-auto">
+
+    <!-- Breaking news header bar -->
+    <div class="reveal flex flex-wrap items-center gap-4 mb-12 pb-6 border-b border-[var(--border)]">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-[var(--danger)] pulse-red"></span>
+        <span class="text-[0.7rem] uppercase tracking-[0.32em] font-medium text-[var(--danger)]">En directo · Caso de estudio</span>
+      </div>
+      <div class="h-3 w-px bg-[var(--border-2)]"></div>
+      <div class="mono text-xs text-[var(--text-3)]">29.10.2024 — 14:32 CET</div>
+      <div class="h-3 w-px bg-[var(--border-2)]"></div>
+      <div class="mono text-xs text-[var(--text-3)]">Alfafar · València · ESP</div>
+    </div>
+
+    <!-- Headline grid -->
+    <div class="reveal grid md:grid-cols-12 gap-8 mb-16">
+      <div class="md:col-span-2">
+        <div class="eyebrow-muted">Desafío 04</div>
+        <div class="mt-2 text-xs text-[var(--text-2)] font-light leading-relaxed">
+          Comunicación &amp;<br/>impacto social
+        </div>
+      </div>
+      <div class="md:col-span-10">
+        <h2 class="h-section text-4xl md:text-6xl lg:text-7xl">
+          DANA Valencia:<br/>
+          <span class="gradient-text">responder antes de pensar</span>.
+        </h2>
+        <p class="text-lg md:text-xl text-[var(--text-2)] mt-10 max-w-3xl leading-relaxed font-light">
+          Cuando la DANA arrasó municipios enteros del área metropolitana de
+          Valencia, la tienda IKEA Alfafar abrió sus puertas en las primeras
+          horas. La respuesta no se planificó en un comité — se ejecutó sobre
+          el terreno.
+        </p>
+      </div>
+    </div>
+
+    <!-- Impact stats grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-stagger">
+
+      <div class="glass tilt p-8">
+        <div class="tilt-inner">
+          <div class="eyebrow-muted mb-6 tilt-layer-2">Refugio inmediato</div>
+          <div class="flex items-baseline mb-5 tilt-layer-1">
+            <span class="num-display text-2xl text-[var(--accent)] mr-1">+</span>
+            <span class="num-display text-5xl md:text-6xl">
+              <span class="counter" data-target="700" data-decimals="0">0</span>
+            </span>
+          </div>
+          <h3 class="h-card text-lg mb-2">Personas refugiadas</h3>
+          <p class="text-xs text-[var(--text-2)] font-light leading-relaxed">
+            Habilitadas en la tienda IKEA Alfafar durante las primeras horas tras la inundación.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass tilt p-8">
+        <div class="tilt-inner">
+          <div class="eyebrow-muted mb-6 tilt-layer-2">Donaciones</div>
+          <div class="flex items-baseline mb-5 tilt-layer-1">
+            <span class="num-display text-2xl text-[var(--accent)] mr-1">~</span>
+            <span class="num-display text-5xl md:text-6xl">
+              <span class="counter" data-target="3000" data-decimals="0">0</span>
+            </span>
+          </div>
+          <h3 class="h-card text-lg mb-2">Productos donados</h3>
+          <p class="text-xs text-[var(--text-2)] font-light leading-relaxed">
+            Mobiliario y enseres básicos para familias afectadas y organismos de coordinación.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass tilt p-8">
+        <div class="tilt-inner">
+          <div class="eyebrow-muted mb-6 tilt-layer-2">Rehabilitación</div>
+          <div class="flex items-baseline mb-5 tilt-layer-1">
+            <span class="num-display text-5xl md:text-6xl">
+              <span class="counter" data-target="135" data-decimals="0">0</span>
+            </span>
+          </div>
+          <h3 class="h-card text-lg mb-2">Hogares habilitados</h3>
+          <p class="text-xs text-[var(--text-2)] font-light leading-relaxed">
+            Viviendas afectadas reequipadas completamente con mobiliario donado.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass tilt p-8">
+        <div class="tilt-inner">
+          <div class="eyebrow-muted mb-6 tilt-layer-2">Apoyo financiero</div>
+          <div class="flex items-baseline mb-5 tilt-layer-1">
+            <span class="num-display text-2xl text-[var(--accent)] mr-1">&gt;</span>
+            <span class="num-display text-5xl md:text-6xl">
+              <span class="counter" data-target="1" data-decimals="0">0</span>
+            </span>
+            <span class="num-display text-3xl text-[var(--text-2)] ml-1.5 self-end">M€</span>
+          </div>
+          <h3 class="h-card text-lg mb-2">Apoyo a Cruz Roja</h3>
+          <p class="text-xs text-[var(--text-2)] font-light leading-relaxed">
+            Inversión publicitaria cedida a Cruz Roja para amplificar campañas de emergencia.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Documentary image placeholder + closing quote -->
+    <div class="reveal mt-16 grid md:grid-cols-12 gap-8 items-end">
+      <div class="md:col-span-7">
+        <div class="zoom-wrap" data-zoom>
+          <img src="multimedia/Imagen8.png" alt="Voluntarios IKEA durante la DANA Valencia" style="aspect-ratio: 16/10; width: 100%; object-fit: cover; display: block;" />
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="text-3xl md:text-4xl font-light leading-tight" style="font-style: italic; color: var(--text-1);">
+          "La sostenibilidad también se mide en <span class="text-[var(--accent)]">horas de respuesta</span> cuando la comunidad lo necesita."
+        </div>
+        <div class="mt-6 mono text-xs text-[var(--text-3)] uppercase tracking-[0.25em]">— Lectura del caso</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     DESAFÍO 5 · ROADMAP 2025—2030
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="roadmap" class="relative px-6 md:px-12 lg:px-16 py-32 md:py-44 overflow-hidden">
+  <div class="orb orb-emerald" style="width: 500px; height: 500px; top: 30%; right: -200px; opacity: 0.07;"></div>
+
+  <div class="relative max-w-6xl mx-auto">
+    <!-- header -->
+    <div class="reveal mb-24">
+      <div class="eyebrow mb-4">Desafío 05 · Hoja de ruta 2025—2030</div>
+      <h2 class="h-section text-4xl md:text-6xl max-w-4xl">
+        Cuatro hitos en el<br/>camino <span class="gradient-text">hacia 2030</span>.
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div id="timeline" class="relative pl-16 md:pl-28">
+      <div class="timeline-line" style="left: 1rem;"></div>
+      <div class="timeline-line-fill" id="timeline-fill" style="left: 1rem;"></div>
+
+      <div class="space-y-20 md:space-y-28">
+
+        <!-- 2026 -->
+        <div class="reveal relative timeline-item">
+          <div class="absolute -left-[66px] md:-left-[90px] top-2 w-9 h-9 rounded-full flex items-center justify-center timeline-dot">
+            <div class="w-2 h-2 rounded-full bg-[var(--text-3)]"></div>
+          </div>
+          <div class="grid md:grid-cols-12 gap-4 md:gap-10">
+            <div class="md:col-span-3">
+              <div class="num-display text-5xl md:text-6xl text-[var(--text-1)]">2026</div>
+            </div>
+            <div class="md:col-span-9">
+              <div class="chip mb-4">Hito 01</div>
+              <h3 class="h-card text-2xl md:text-3xl mb-4">Etiqueta de huella CO₂</h3>
+              <p class="text-base text-[var(--text-2)] leading-relaxed max-w-2xl font-light">
+                Sello visible de huella de carbono en los productos top ventas
+                — el consumidor decide con la información completa delante.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2027 -->
+        <div class="reveal relative timeline-item">
+          <div class="absolute -left-[66px] md:-left-[90px] top-2 w-9 h-9 rounded-full flex items-center justify-center timeline-dot">
+            <div class="w-2 h-2 rounded-full bg-[var(--text-3)]"></div>
+          </div>
+          <div class="grid md:grid-cols-12 gap-4 md:gap-10">
+            <div class="md:col-span-3">
+              <div class="num-display text-5xl md:text-6xl text-[var(--text-1)]">2027</div>
+            </div>
+            <div class="md:col-span-9">
+              <div class="chip mb-4">Hito 02</div>
+              <h3 class="h-card text-2xl md:text-3xl mb-4">Embalajes sin plástico virgen</h3>
+              <p class="text-base text-[var(--text-2)] leading-relaxed max-w-2xl font-light">
+                100% de los embalajes IKEA fabricados con materiales reciclados,
+                renovables o reutilizables. Adiós al film de un solo uso.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2028 -->
+        <div class="reveal relative timeline-item">
+          <div class="absolute -left-[66px] md:-left-[90px] top-2 w-9 h-9 rounded-full flex items-center justify-center timeline-dot">
+            <div class="w-2 h-2 rounded-full bg-[var(--text-3)]"></div>
+          </div>
+          <div class="grid md:grid-cols-12 gap-4 md:gap-10">
+            <div class="md:col-span-3">
+              <div class="num-display text-5xl md:text-6xl text-[var(--text-1)]">2028</div>
+            </div>
+            <div class="md:col-span-9">
+              <div class="chip mb-4">Hito 03</div>
+              <h3 class="h-card text-2xl md:text-3xl mb-4">Tableros sin formaldehído</h3>
+              <p class="text-base text-[var(--text-2)] leading-relaxed max-w-2xl font-light">
+                Eliminación total del formaldehído en la producción de tableros
+                aglomerados — aire interior más limpio en cada hogar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2030 · FINAL -->
+        <div class="reveal relative timeline-item">
+          <div class="absolute -left-[66px] md:-left-[90px] top-2 w-9 h-9 rounded-full flex items-center justify-center timeline-dot"
+               style="border-color: var(--accent); box-shadow: 0 0 0 4px var(--bg), 0 0 16px var(--accent-glow);">
+            <div class="w-2 h-2 rounded-full bg-[var(--accent)]"></div>
+          </div>
+          <div class="grid md:grid-cols-12 gap-4 md:gap-10">
+            <div class="md:col-span-3">
+              <div class="num-display text-5xl md:text-6xl gradient-text">2030</div>
+            </div>
+            <div class="md:col-span-9">
+              <div class="chip mb-4" style="color: var(--accent); border-color: var(--accent); background: var(--accent-soft);">Hito 04 · Meta final</div>
+              <h3 class="h-card text-2xl md:text-3xl mb-4">Zero waste to landfill</h3>
+              <p class="text-base text-[var(--text-2)] leading-relaxed max-w-2xl font-light">
+                Ningún residuo operativo termina en vertedero. La circularidad
+                deja de ser aspiración para convertirse en infraestructura.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     REFLEXIÓN FINAL · PULL QUOTE
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="reflection" class="relative px-6 md:px-12 lg:px-16 py-40 md:py-56 overflow-hidden">
+  <div class="orb orb-emerald" style="width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.07;"></div>
+
+  <div class="relative max-w-5xl mx-auto text-center">
+    <div class="reveal flex justify-center mb-10">
+      <div class="w-12 h-12 rounded-full glass flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--accent);">
+          <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+          <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="reveal eyebrow mb-10">Reflexión final</div>
+
+    <h2 class="reveal h-display text-4xl md:text-6xl lg:text-7xl">
+      ¿Puede un modelo de<br/>
+      <span class="gradient-text" style="font-style: italic;">consumo masivo</span><br/>
+      ser realmente<br/>
+      <span class="gradient-text" style="font-style: italic;">sostenible</span>?
+    </h2>
+
+    <p class="reveal text-lg md:text-xl text-[var(--text-2)] mt-16 max-w-2xl mx-auto leading-relaxed font-light">
+      La pregunta no admite respuesta cómoda. Vender millones de muebles al año
+      y, a la vez, prometer regenerar el planeta no se resuelve con eslóganes.
+      Las decisiones tomadas hasta 2030 dirán si IKEA estuvo dispuesta a
+      reescribir su propio modelo — o solo a maquillarlo.
+    </p>
+
+    <div class="reveal mt-16 flex justify-center">
+      <div class="line-accent w-20"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════ -->
+<footer class="relative px-6 md:px-12 lg:px-16 py-16 md:py-24 overflow-hidden border-t border-[var(--border)]">
+  <div class="orb orb-emerald" style="width: 500px; height: 500px; bottom: -250px; right: 20%; opacity: 0.06;"></div>
+
+  <div class="relative max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-12 gap-12 md:gap-8 pb-12 md:pb-16 border-b border-[var(--border)]">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] pulse-dot"></span>
+          <span class="eyebrow-muted">People &amp; Planet Positive · 2030</span>
+        </div>
+        <h3 class="h-card text-3xl md:text-4xl leading-tight max-w-md">
+          IKEA: análisis de <span class="gradient-text">sostenibilidad</span> y visión estratégica.
+        </h3>
+        <p class="text-sm text-[var(--text-2)] mt-6 max-w-md leading-relaxed font-light">
+          Caso de estudio académico — recorrido por la estrategia ASG de IKEA,
+          sus indicadores reales y los retos abiertos hacia el horizonte 2030.
+        </p>
+      </div>
+
+      <div class="md:col-span-6 md:col-start-7">
+        <div class="eyebrow-muted mb-8">Equipo de investigación</div>
+        <div class="space-y-1 team-list">
+          <div class="flex items-center justify-between py-4 border-b border-[var(--border)]">
+            <span class="text-xl md:text-2xl font-light tracking-tight">Alba Ruiz de la Vega</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-3);"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="flex items-center justify-between py-4 border-b border-[var(--border)]">
+            <span class="text-xl md:text-2xl font-light tracking-tight">Melissa Frida Guerrero</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-3);"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="flex items-center justify-between py-4 border-b border-[var(--border)]">
+            <span class="text-xl md:text-2xl font-light tracking-tight">Brandon David Chusgo</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-3);"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div class="eyebrow-muted">© 2025 · Trabajo académico · Caso IKEA</div>
+      <div class="text-sm text-[var(--text-2)] font-light" style="font-style: italic;">
+        Hacia 2030, con los pies en la tierra.
+      </div>
+      <a href="#hero" class="flex items-center gap-4 eyebrow-muted hover:text-[var(--text-1)] transition group">
+        <span>Volver al inicio</span>
+        <span class="w-10 h-10 rounded-full border border-[var(--border-2)] flex items-center justify-center group-hover:border-[var(--accent)] transition">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Script -->
+<script src="main.js" defer></script>
+
+</body>
+</html>
