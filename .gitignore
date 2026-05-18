@@ -1,0 +1,11 @@
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+# Imágenes del proyecto (no compartir en el repo)
+multimedia/
