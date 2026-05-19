@@ -244,64 +244,6 @@ gsap.from(".team-list > div", {
 });
 
 // ────────────────────────────────────────────────────────────────
-// 11. Navigation · always-visible + active link highlight by scroll position
-// ────────────────────────────────────────────────────────────────
-(() => {
-  const nav      = document.getElementById('main-nav');
-  const navInner = nav.querySelector('.nav-inner');
-  const navLinks = nav.querySelectorAll('.nav-link');
-
-  const sections = [];
-  navLinks.forEach(a => {
-    const id = a.getAttribute('href').slice(1);
-    const el = document.getElementById(id);
-    if (el) sections.push({ id, a, el });
-  });
-
-  let activeId = null;
-  const activateLink = (id) => {
-    if (id === activeId) return;
-    activeId = id;
-    navLinks.forEach(a => a.classList.remove('active'));
-    const found = sections.find(s => s.id === id);
-    if (found) found.a.classList.add('active');
-  };
-
-  // Pick the section whose top is closest above a fixed offset line
-  // (just below the floating nav). The last section whose top has crossed
-  // that line is the current one.
-  const ANCHOR_OFFSET = 120;
-  const updateActive = () => {
-    let current = null;
-    for (const s of sections) {
-      const top = s.el.getBoundingClientRect().top;
-      if (top - ANCHOR_OFFSET <= 0) current = s.id;
-      else break;
-    }
-    if (current) activateLink(current);
-    else {
-      activeId = null;
-      navLinks.forEach(a => a.classList.remove('active'));
-    }
-  };
-
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      navInner.classList.toggle('scrolled', window.scrollY > 20);
-      updateActive();
-      ticking = false;
-    });
-  }, { passive: true });
-
-  // Initial state
-  navInner.classList.toggle('scrolled', window.scrollY > 20);
-  updateActive();
-})();
-
-// ────────────────────────────────────────────────────────────────
 // 12. Scroll progress bar (top of viewport)
 // ────────────────────────────────────────────────────────────────
 (() => {

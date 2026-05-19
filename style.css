@@ -458,12 +458,6 @@ body { margin: 0; }
   flex-shrink: 0;
 }
 
-/* Hero header pushed below floating nav */
-#hero header {
-  padding-top: 5rem;
-}
-@media (min-width: 768px) { #hero header { padding-top: 5.5rem; } }
-
 /* ─────────────────────────────────────────────────────────────
    Anchor transitions
    ───────────────────────────────────────────────────────────── */
